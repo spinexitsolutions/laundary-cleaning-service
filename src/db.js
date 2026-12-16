@@ -1,8 +1,9 @@
 const path = require('path');
 const fs = require('fs');
 const { DatabaseSync } = require('node:sqlite');
+const { DATA_DIR } = require('./paths');
 
-const DB_PATH = process.env.DB_PATH || path.join(__dirname, '..', 'data', 'laundry.db');
+const DB_PATH = process.env.DB_PATH || path.join(DATA_DIR, 'laundry.db');
 fs.mkdirSync(path.dirname(DB_PATH), { recursive: true });
 
 const db = new DatabaseSync(DB_PATH);

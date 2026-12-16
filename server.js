@@ -11,6 +11,7 @@ const SQLiteStore = require('./src/session-store');
 const H = require('./src/helpers');
 const { icon, care } = require('./src/icons');
 const { ensureSeeded } = require('./src/seed');
+const { DATA_DIR, UPLOAD_DIR } = require('./src/paths');
 
 ensureSeeded();
 
@@ -28,11 +29,11 @@ app.use((req, res, next) => {
   next();
 });
 app.use('/static', express.static(path.join(__dirname, 'public'), { maxAge: '7d' }));
-app.use('/uploads', express.static(path.join(__dirname, 'uploads'), { maxAge: '30d' }));
+app.use('/uploads', express.static(UPLOAD_DIR, { maxAge: '30d' }));
 app.use(express.urlencoded({ extended: true, limit: '2mb' }));
 app.use(express.json({ limit: '1mb' }));
 
-const secretFile = path.join(__dirname, 'data', '.session-secret');
+const secretFile = path.join(DATA_DIR, '.session-secret');
 let secret = process.env.SESSION_SECRET;
 if (!secret) {
   if (!fs.existsSync(secretFile)) fs.writeFileSync(secretFile, crypto.randomBytes(32).toString('hex'));
@@ -78,7 +79,11 @@ app.use((err, req, res, next) => {
   res.status(500).send('<h1>Something went wrong</h1><p>Please try again in a moment.</p>');
 });
 
-app.listen(PORT, () => {
-  console.log(`Laundry site running → http://localhost:${PORT}`);
-  console.log(`Admin panel        → http://localhost:${PORT}/admin`);
-});
+if (require.main === module) {
+  app.listen(PORT, () => {
+    console.log(`Laundry site running → http://localhost:${PORT}`);
+    console.log(`Admin panel        → http://localhost:${PORT}/admin`);
+  });
+}
+
+module.exports = app;

@@ -2,7 +2,7 @@
 
 A complete laundry service website with online pickup booking, order tracking, customer accounts and a full admin panel where **everything** on the site can be changed without touching code.
 
-Stack: Node.js (≥ 22.5) · Express · EJS · SQLite (built-in `node:sqlite`, no native build) · plain CSS/JS.
+Stack: Node.js 22 · Express · EJS · SQLite (built-in `node:sqlite`, no native build) · plain CSS/JS.
 
 ## Run it
 
@@ -16,7 +16,15 @@ npm start
 
 On first start the database (`data/laundry.db`) is created and filled with demo content, and an admin account is created from the `ADMIN_EMAIL` / `ADMIN_PASSWORD` env vars (see `src/seed.js` for the demo defaults used when they're not set). **Change the admin password right after the first login** (Admin → your name → My profile). `npm run seed` wipes the database and reloads the demo data.
 
-Other env vars: `PORT`, `DB_PATH`, `SESSION_SECRET`, `NODE_ENV=production` (secure cookies; set `COOKIE_SECURE=0` if not behind HTTPS).
+Other env vars: `PORT`, `DB_PATH`, `DATA_DIR`, `UPLOAD_DIR`, `SESSION_SECRET`, `NODE_ENV=production` (secure cookies; set `COOKIE_SECURE=0` if not behind HTTPS).
+
+## Deploy on Vercel (demo)
+
+The repo includes `vercel.json` and `api/index.js`, so importing it in Vercel works with no build settings. In Vercel → Project → Settings → Environment Variables, set `SESSION_SECRET` (any long random string), `ADMIN_EMAIL` and `ADMIN_PASSWORD`.
+
+**Vercel is demo-only for this app.** Vercel's file system is temporary, so the database and uploads live in `/tmp`. Whenever Vercel starts a new instance, the site goes back to the demo data, and admin changes, orders and uploaded photos are lost. For real use, host it on a server with a persistent disk (VPS or Node.js hosting) or move the data to a hosted database.
+
+**Custom domain:** Vercel → Project → Settings → Domains → add e.g. `laundry.yourdomain.com`. Then, in your DNS (e.g. Hostinger → DNS / Nameservers), add a `CNAME` record with the subdomain (`laundry`) as the name and the target Vercel shows (usually `cname.vercel-dns.com`).
 
 ## Website
 
